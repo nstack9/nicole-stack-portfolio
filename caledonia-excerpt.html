@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caledonia — An Excerpt — Nicole Stack</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f5f1e8;
+    --warm: #e8e0cc;
+    --accent: #c93a1a;
+    --muted: #6b6558;
+    --ff-display: 'Playfair Display', Georgia, serif;
+    --ff-body: 'DM Sans', sans-serif;
+    --ff-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--ff-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .nav-logo {
+    font-family: var(--ff-mono);
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-back {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--accent); }
+
+  .article-header {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 5rem 2rem 3rem;
+    border-bottom: 1px solid var(--warm);
+  }
+  .article-label {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .article-label::after {
+    content: ''; display: block;
+    flex: 1; height: 1px; background: var(--warm);
+  }
+  .article-title {
+    font-family: var(--ff-display);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+  }
+  .article-subtitle {
+    font-family: var(--ff-display);
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .content-note {
+    background: var(--warm);
+    border-left: 3px solid var(--muted);
+    padding: 0.85rem 1.2rem;
+    margin-bottom: 1.75rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-family: var(--ff-mono);
+    letter-spacing: 0.02em;
+  }
+  .content-note strong { font-weight: 500; color: var(--ink); }
+  .article-dek {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    font-weight: 300;
+    max-width: 60ch;
+  }
+  .article-meta {
+    display: flex; align-items: center; gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .meta-author {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    color: var(--ink);
+  }
+  .meta-divider { width: 1px; height: 1rem; background: var(--warm); }
+  .meta-tag {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--warm);
+    color: var(--muted);
+  }
+
+  /* SCRIPT BODY */
+  .article-body {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 6rem;
+  }
+
+  .scene-heading {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--warm);
+  }
+
+  /* Stage directions */
+  .sd {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  /* Character name */
+  .char {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+    margin-top: 1.5rem;
+  }
+  .char .qualifier {
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: var(--ff-body);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* Dialogue */
+  .dial {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+    max-width: 54ch;
+  }
+  .dial em { font-style: italic; }
+  .dial u { text-decoration: underline; font-style: normal; }
+
+  /* Monologue block — slightly inset */
+  .mono {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    max-width: 54ch;
+  }
+  .mono em { font-style: italic; }
+  .mono u { text-decoration: underline; }
+
+  .beat {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+    display: block;
+    margin-bottom: 1.25rem;
+  }
+
+  .article-end {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--warm);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .end-note {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.08em;
+    color: var(--muted); font-style: italic;
+  }
+  .back-link {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.25rem; }
+    .article-header { padding: 3rem 1.25rem 2rem; }
+    .article-body { padding: 2.5rem 1.25rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="portfolio.html">Nicole Stack</a>
+  <a class="nav-back" href="portfolio.html">← Back to portfolio</a>
+</nav>
+
+<header class="article-header">
+  <p class="article-label">Playscript — Excerpt</p>
+  <h1 class="article-title">Caledonia</h1>
+  <p class="article-subtitle">Scene Six</p>
+
+  <div class="content-note">
+    <strong>Content note:</strong> This excerpt contains discussion of self-harm ideation and suicidal thoughts.
+  </div>
+
+  <p class="article-dek">
+    <em>Caledonia</em> follows an all-girls swim team in Scotland over the course of a single competition day. Niamh is seventeen, fiercely private, and finds the world slightly too loud. Alice is her teammate — pragmatic, funny, and more perceptive than she lets on. This scene takes place in the changing rooms late in the afternoon.
+  </p>
+  <div class="article-meta">
+    <span class="meta-author">Nicole Stack</span>
+    <span class="meta-divider"></span>
+    <span class="meta-tag">Playscript</span>
+    <span class="meta-tag">In Progress</span>
+    <span class="meta-tag">2024</span>
+  </div>
+</header>
+
+<article class="article-body">
+
+  <p class="scene-heading">Scene Six</p>
+
+  <p class="sd">Niamh and Alice sit on the floor of the changing rooms.</p>
+
+  <div class="char">Niamh</div>
+  <p class="mono">I had this therapist, right? And she always wanted me to use this technique for calming down. She said I've got to picture a safe place and imagine that I'm there. <u>Really</u> imagine, like with all my senses. She said it's got to be somewhere I feel completely comfortable, totally at ease. And I always try, but it never works.</p>
+
+  <p class="mono">At first, I thought I was just choosing wrong. Like maybe my place wasn't safe enough, so I tried loads of different ones. A forest, a beach, a desert, an ocean, a lake, a meadow with bunny rabbits and a warm breeze and singing dandelions and shit. I even tried Cyprus. That day we got a free afternoon and bought those stupid hats with the ears that moved like this <em>(she imitates floppy ears moving on her head with her hands)</em>. Remember? <em>(Alice nods.)</em> That crazy Greek dude started talking to us about the cosmos on the bus and he told Sophie she had a great destiny or something... actually I don't think you were there for that bit. You got a different bus or something and —</p>
+
+  <div class="char">Alice</div>
+  <p class="dial">When me and Owen broke up.</p>
+
+  <div class="char">Niamh</div>
+  <p class="dial">What?</p>
+
+  <div class="char">Alice</div>
+  <p class="dial">That day in Cyprus. That's why I got a later bus back. I was talking to Owen about dinner plans or something and it turned into this massive fight and we broke up.</p>
+
+  <div class="char">Niamh</div>
+  <p class="dial">Oh. Sorry.</p>
+
+  <div class="char">Alice</div>
+  <p class="dial"><em>(mostly meaning it)</em> It's alright.</p>
+
+  <span class="beat">(beat. Niamh realises that day was deeply unhappy for Alice.)</span>
+
+  <div class="char">Niamh</div>
+  <p class="mono">... Anyway it sort of worked, but the safe space wasn't supposed to have any people in it. It was meant to just be me, you know? I thought I was doing it wrong, not imagining vividly enough or something. But I can picture myself anywhere, that's not the problem. I could be on a rocket ship or in the middle of a desert or out on the ocean and none of it matters because it's not <u>where</u> I am that's the problem. It's that, no matter where I go, I'm still <u>me</u>. And every time I remember that... whenever I come into my body enough to realise I'm... me ... it's ruined. Because whatever it is — this horrible feeling that makes me want to tear my skin off — whatever makes me this way... it's inside of me. It's <u>in</u> me and it won't let me rest, even in my safe place.</p>
+
+  <p class="sd"><em>(the reality of what she's saying hits her and she chokes on the words)</em></p>
+
+  <p class="mono"><u>I'm</u> an unsafe place.</p>
+
+  <p class="sd"><em>(She breathes. Collects herself.)</em></p>
+
+  <p class="mono">But I do it anyway because it's supposed to help me calm down, this imagining. But it never does because every time I start to feel peaceful — I'm out in a meadow with the wind in my hair and grass under my feet or whatever — I remember who I am and that knot in my stomach comes back and I'm still alone and there's still no one to help me and I'm still fucking thinking because being somewhere else doesn't make me feel any better at all.</p>
+
+  <p class="mono">So I have to imagine that I'm leaving, you know? I need to get out of the unsafe place before I can be in a safe one. So sometimes I just... I imagine lying on the floor with blood pouring out of me. I don't know how it happens. And I'm lying there, and I can see all the blood but I'm not in any pain. Things just slowly start to get fuzzy and distant. Everything gets quiet. So fucking quiet. And the energy seeps out of my arms and legs until my whole body is limp and floppy. My heart slows down and I see all the colours around me separate and bend. And I know I'm dying but it doesn't matter because I just feel so... relaxed and still. The blood is warm and it feels so wonderful on my skin, like a blanket, and I close my eyes and I finally, <u>finally</u> stop thinking. I just get to <u>rest</u> because I'm finally fucking safe.</p>
+
+  <div class="char">Alice <span class="qualifier">(distressed and trying to hide it)</span></div>
+  <p class="dial">Christ, Niamh.</p>
+
+  <div class="char">Niamh <span class="qualifier">(frantic, realising what she just admitted)</span></div>
+  <p class="dial">It's fine though. It's ok. I'm not gonna go jump off a bridge or anything. I promise. I just sometimes wish... I don't know.</p>
+
+  <div class="char">Alice</div>
+  <p class="dial">It would hurt.</p>
+
+  <div class="char">Niamh</div>
+  <p class="dial">What?</p>
+
+  <div class="char">Alice</div>
+  <p class="dial">Dying.</p>
+
+  <div class="char">Niamh</div>
+  <p class="dial">Yes. It would. But then it would stop.</p>
+
+  <span class="beat">(a long beat.)</span>
+
+  <div class="char">Niamh</div>
+  <p class="dial">I'm sorry for not remembering all the stuff from that day... with you and Owen. How upset you were. And about your mum.</p>
+
+  <div class="char">Alice</div>
+  <p class="dial">It's fine.</p>
+
+  <div class="char">Niamh</div>
+  <p class="dial">No, it's not. It's really not.</p>
+
+  <div class="char">Alice</div>
+  <p class="dial">Well it's a <u>bit</u> not fine, but it's a stupid reason to kill yourself.</p>
+
+  <p class="sd">Niamh laughs. They both smile. It's a special kind of half-joke.</p>
+
+  <span class="beat">(beat.)</span>
+
+  <p class="sd">Alice puts an arm around Niamh's shoulder. Niamh lurches towards Alice, hugging her tight, and starts to cry.</p>
+
+  <div class="char">Niamh <span class="qualifier">(still in Alice's arms)</span></div>
+  <p class="dial">I'm sorry, I'm sorry, I really am sorry I should've —</p>
+
+  <div class="char">Alice <span class="qualifier">(soothing)</span></div>
+  <p class="dial">Shhhh. It's okay. It's okay.</p>
+
+  <p class="sd">Niamh buries herself in Alice's arms, repeating muffled apologies. Alice gently strokes her hair. She looks terrified.</p>
+
+  <p class="sd"><em>Blackout.</em></p>
+
+  <div class="article-end">
+    <span class="end-note">Excerpt from <em>Caledonia</em> — Nicole Stack, 2024</span>
+    <a class="back-link" href="portfolio.html">← Back to portfolio</a>
+  </div>
+
+</article>
+
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do Not Disturb — Teaser — Nicole Stack</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f5f1e8;
+    --warm: #e8e0cc;
+    --accent: #c93a1a;
+    --muted: #6b6558;
+    --ff-display: 'Playfair Display', Georgia, serif;
+    --ff-body: 'DM Sans', sans-serif;
+    --ff-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--ff-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .nav-logo {
+    font-family: var(--ff-mono);
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-back {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--accent); }
+
+  .article-header {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 5rem 2rem 3rem;
+    border-bottom: 1px solid var(--warm);
+  }
+  .article-label {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .article-label::after {
+    content: ''; display: block;
+    flex: 1; height: 1px; background: var(--warm);
+  }
+  .article-title {
+    font-family: var(--ff-display);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+  }
+  .article-subtitle {
+    font-family: var(--ff-display);
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .article-meta {
+    display: flex; align-items: center; gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .meta-author {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    color: var(--ink);
+  }
+  .meta-divider { width: 1px; height: 1rem; background: var(--warm); }
+  .meta-tag {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--warm);
+    color: var(--muted);
+  }
+
+  /* SCRIPT BODY */
+  .article-body {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 6rem;
+  }
+
+  .scene-heading {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 1.75rem;
+    margin-top: 2.5rem;
+  }
+  .scene-heading:first-of-type { margin-top: 0; }
+
+  /* Action lines */
+  .action {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    font-weight: 300;
+    font-style: normal;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    margin-top: 0;
+  }
+  .action em { font-style: italic; }
+  .dial + .action, .beat + .action {
+    margin-top: 2rem;
+  }
+
+  /* Character name */
+  .char {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+    margin-top: 1.75rem;
+  }
+  .char .qualifier {
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: var(--ff-body);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* Dialogue */
+  .dial {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+    max-width: 54ch;
+  }
+
+  /* Stage direction / parenthetical */
+  .sd {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .beat {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+    display: block;
+    margin-bottom: 1.25rem;
+  }
+
+  .title-card {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink);
+    margin-top: 2rem;
+    margin-bottom: 0;
+  }
+
+  .article-end {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--warm);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .end-note {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.08em;
+    color: var(--muted); font-style: italic;
+  }
+  .back-link {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.25rem; }
+    .article-header { padding: 3rem 1.25rem 2rem; }
+    .article-body { padding: 2.5rem 1.25rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="portfolio.html">Nicole Stack</a>
+  <a class="nav-back" href="portfolio.html">← Back to portfolio</a>
+</nav>
+
+<header class="article-header">
+  <p class="article-label">Pilot Screenplay — Teaser</p>
+  <h1 class="article-title">Do Not Disturb</h1>
+  <p class="article-subtitle">In the vein of Fleabag, Derry Girls, and Succession — from below stairs.</p>
+  <div class="article-meta">
+    <span class="meta-author">Nicole Stack</span>
+    <span class="meta-divider"></span>
+    <span class="meta-tag">TV Writing</span>
+    <span class="meta-tag">Pilot</span>
+    <span class="meta-tag">2024</span>
+  </div>
+</header>
+
+<article class="article-body">
+
+  <p class="scene-heading">INT. Luxury Hotel Suite — Old Town Edinburgh — Day</p>
+
+  <p class="action">A luxury suite. Curtains half open. Edinburgh Castle glowing in soft afternoon light.</p>
+
+  <p class="action">MORVEN, early 20s, wheels her housekeeping trolley inside.</p>
+
+  <p class="action">The room looks like a war zone made entirely of expensive things. Half-eaten oysters. Champagne going flat. Branded tote bags from the Festival. A silk shirt draped over a chair that costs more than her monthly rent.</p>
+
+  <p class="action">She takes it in. Then gets to work.</p>
+
+  <p class="action">She strips the bed. A man's voice drifts in from the balcony — phone pressed to his ear, pacing.</p>
+
+  <div class="char">Guest <span class="qualifier">(through glass)</span></div>
+  <p class="dial">No, no, the locals are furious — which is actually ideal. Drives demand.</p>
+
+  <p class="action">Morven tucks a hospital corner.</p>
+
+  <div class="char">Guest</div>
+  <p class="dial">Once we flip the remaining units to short-term, it's basically a licence to print money.</p>
+
+  <p class="action">She moves to the desk. Wipes around a thick folder. An open laptop. Spreadsheets. A document titled <em>Projected Yield — Old Town Portfolio.</em></p>
+
+  <p class="action">She reads a little more than she should.</p>
+
+  <div class="char">Guest</div>
+  <p class="dial">Hey.</p>
+
+  <p class="action">Morven freezes.</p>
+
+  <span class="beat">(a beat. She looks up slowly.)</span>
+
+  <p class="action">The Guest isn't looking at her. He's staring down at his phone, still on the balcony.</p>
+
+  <div class="char">Guest</div>
+  <p class="dial">Make sure you get the view too. I don't want it smudged.</p>
+
+  <p class="action">Too relieved to be annoyed, Morven moves to the window.</p>
+
+  <p class="action">The glass is spotless.</p>
+
+  <p class="action">She sprays it anyway.</p>
+
+  <p class="action">For a moment we see her reflection — Edinburgh Castle behind her, the Guest's voice still murmuring about <em>maximising underutilised assets.</em></p>
+
+  <p class="action">She glances back at the balcony. He's not looking.</p>
+
+  <p class="action">She takes out her phone. Snaps a quick photo of the folder on the desk.</p>
+
+  <p class="action">Tucks it away. Wheels the trolley out.</p>
+
+  <p class="action">The door clicks shut.</p>
+
+  <p class="action">Hold on the silent, pristine room.</p>
+
+  <p class="title-card">Title Card: Do Not Disturb</p>
+
+  <div class="article-end">
+    <span class="end-note">Teaser — <em>Do Not Disturb</em>, pilot screenplay — Nicole Stack, 2026</span>
+    <a class="back-link" href="portfolio.html">← Back to portfolio</a>
+  </div>
+
+</article>
+
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cinema of Sensation: On Daughters of the Dust — Nicole Stack</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f5f1e8;
+    --warm: #e8e0cc;
+    --accent: #c93a1a;
+    --muted: #6b6558;
+    --ff-display: 'Playfair Display', Georgia, serif;
+    --ff-body: 'DM Sans', sans-serif;
+    --ff-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--ff-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .nav-logo {
+    font-family: var(--ff-mono);
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-back {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--accent); }
+
+  /* HEADER */
+  .article-header {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 5rem 2rem 3rem;
+    border-bottom: 1px solid var(--warm);
+  }
+  .article-label {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .article-label::after {
+    content: ''; display: block;
+    flex: 1; height: 1px; background: var(--warm);
+  }
+  .article-title {
+    font-family: var(--ff-display);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .article-title em { font-style: italic; color: var(--accent); }
+  .article-dek {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    font-family: var(--ff-display);
+    font-weight: 400;
+    max-width: 60ch;
+  }
+  .article-meta {
+    display: flex; align-items: center; gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .meta-author {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    color: var(--ink);
+  }
+  .meta-divider {
+    width: 1px; height: 1rem; background: var(--warm);
+  }
+  .meta-tag {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--warm);
+    color: var(--muted);
+  }
+
+  /* BODY */
+  .article-body {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 6rem;
+  }
+
+  .article-body p {
+    font-size: 1.1rem;
+    line-height: 1.85;
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 1.75rem;
+  }
+
+  .article-body p:first-of-type::first-letter {
+    font-family: var(--ff-display);
+    font-size: 4.5rem;
+    font-weight: 900;
+    float: left;
+    line-height: 0.8;
+    margin: 0.1em 0.08em 0 0;
+    color: var(--accent);
+  }
+
+  .article-body em { font-style: italic; }
+  .article-body strong { font-weight: 500; }
+
+  .pull-quote {
+    margin: 3rem 0;
+    padding: 0 0 0 2rem;
+    border-left: 3px solid var(--accent);
+  }
+  .pull-quote p {
+    font-family: var(--ff-display);
+    font-size: 1.4rem !important;
+    font-style: italic;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    color: var(--ink) !important;
+    margin-bottom: 0 !important;
+  }
+
+  .article-end {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--warm);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .end-author {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .back-link {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.25rem; }
+    .article-header { padding: 3rem 1.25rem 2rem; }
+    .article-body { padding: 2.5rem 1.25rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="portfolio.html">Nicole Stack</a>
+  <a class="nav-back" href="portfolio.html">← Back to portfolio</a>
+</nav>
+
+<header class="article-header">
+  <p class="article-label">Film Criticism</p>
+  <h1 class="article-title">The Cinema of Sensation: On <em>Daughters of the Dust</em></h1>
+  <p class="article-dek">Julie Dash's 1991 masterwork demands that you feel before you understand — and rewards every second of attention you give it.</p>
+  <div class="article-meta">
+    <span class="meta-author">Nicole Stack</span>
+    <span class="meta-divider"></span>
+    <span class="meta-tag">Film Review</span>
+    <span class="meta-tag">Julie Dash</span>
+    <span class="meta-tag">1991</span>
+  </div>
+</header>
+
+<article class="article-body">
+
+  <p>Like a poem that takes days to understand, <em>Daughters of the Dust</em> demands attention, focus, and care from its audience. Julie Dash is not interested in making a film that explains itself, rather one that unfolds like the expansive nature of its subject — the African American diaspora. In its first moments, <em>Daughters of the Dust</em> gasps to life with a thrumming pulse of dreambeats, rattles, and chirping crickets as John Barnes' score infuses the film with an energy that is both forebodingly eerie and irresistibly alive. Just as the audience begins to breathe with Barnes' score, a ululating clang echoes through the patter of fingertips striking drums and merges with the low drone of a synth, sending an electric tension through the music and viewers alike. The first line — "I am the first and the last" — spoken by Nana Peazant (Cora Lee Day), falls in the shadow of this tension and, much like the traditional African music and modern synth of the score, explicitly intertwines the past and present.</p>
+
+  <p>This tension creates the film's driving force as the Unborn Child (Kai-Lynn Warren) narrates sequences infused with kinetic energy, texture, and aliveness. Close-ups of hands stained by indigo, sand running through fingers, sunlight passing through creases in linen, and hands clasping each other create a foreground of sensation that guides us through the film. Through these moments, Dash invites the audience to taste, smell, and feel the scope of these characters' lives and the conflict embedded within them. We know the edges of Eli's (Adisa Anderson) anger and pain as he smashes the bottle tree; we feel the echoes of this outburst reach Eula (Alva Rogers) as she clutches her head and moans. Eula and Eli's pain merges in a sequence that flashes between them with ferocity and intensity as the score crescendos. Dash thrusts Eli's rage at his powerlessness and Eula's grief to the foreground, leaving the audience to reckon with these overwhelming tangles of human emotion. Just when the intensity is at breaking point, the film catches the audience with a child running across the beach, each frame of movement accentuated by slow motion and the soft relief of leaving behind smashed glass and screams.</p>
+
+  <div class="pull-quote">
+    <p>"Dash invites the audience to taste, smell, and feel the scope of these characters' lives and the conflict embedded within them."</p>
+  </div>
+
+  <p>These carefully constructed, tactile moments of emotion and energy make <em>Daughters of the Dust</em> a film that captures the strength and fragility of a culture that has survived the horrors of slavery, and continues to feel its weight. This struggle permeates every moment of speech in the film. The characters are speaking Gullah because their ancestors never stopped. But we know that if the Peazant family moves north, they will have to abandon their mother-tongue. Each word — whether spoken through Nana Peazant's desperation as she attempts to keep her family together or through the laughter of children playing on the beach — carries weight, because there is no guarantee it will be spoken again.</p>
+
+  <p>Dash has chosen to embrace the conflict, grief, and joy that come with the life of the Peazant family and — rather than attempt to resolve them neatly — guides us through the messiness and beauty of this tension through sensation. There is no single way to view <em>Daughters of the Dust</em> and it, much like its characters, is more than the sum of its parts. Dash asks for our attention and openness, and in return we glimpse part of lives that are not our own. In the opening sequence of the film, Nana Peazant tells the audience that she is "the silence you cannot understand." Dash's film shows us the shape of this silence in all its illusive complexities and contradictions. But the message is clear: you will not grasp this — sit up, pay close attention, and witness.</p>
+
+  <div class="article-end">
+    <span class="end-author">— Nicole Stack</span>
+    <a class="back-link" href="portfolio.html">← Back to portfolio</a>
+  </div>
+
+</article>
+
+</body>
+</html>

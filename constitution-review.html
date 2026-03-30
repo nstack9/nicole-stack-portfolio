@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Crucible of Anger, Comedy, and Restraint — Nicole Stack</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f5f1e8;
+    --warm: #e8e0cc;
+    --accent: #c93a1a;
+    --muted: #6b6558;
+    --ff-display: 'Playfair Display', Georgia, serif;
+    --ff-body: 'DM Sans', sans-serif;
+    --ff-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--ff-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .nav-logo {
+    font-family: var(--ff-mono);
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-back {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--accent); }
+
+  .article-header {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 5rem 2rem 3rem;
+    border-bottom: 1px solid var(--warm);
+  }
+  .article-label {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .article-label::after {
+    content: ''; display: block;
+    flex: 1; height: 1px; background: var(--warm);
+  }
+  .article-title {
+    font-family: var(--ff-display);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.6rem;
+  }
+  .article-subtitle {
+    font-family: var(--ff-display);
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+  }
+  .article-dek {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    font-family: var(--ff-display);
+    font-weight: 400;
+    max-width: 60ch;
+  }
+  .article-meta {
+    display: flex; align-items: center; gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .meta-author {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    color: var(--ink);
+  }
+  .meta-divider { width: 1px; height: 1rem; background: var(--warm); }
+  .meta-tag {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--warm);
+    color: var(--muted);
+  }
+
+  .article-body {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 6rem;
+  }
+
+  .article-body p {
+    font-size: 1.1rem;
+    line-height: 1.85;
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 1.75rem;
+  }
+
+  .article-body p:first-of-type::first-letter {
+    font-family: var(--ff-display);
+    font-size: 4.5rem;
+    font-weight: 900;
+    float: left;
+    line-height: 0.8;
+    margin: 0.1em 0.08em 0 0;
+    color: var(--accent);
+  }
+
+  .article-body em { font-style: italic; }
+  .article-body strong { font-weight: 500; }
+
+  .pull-quote {
+    margin: 3rem 0;
+    padding: 0 0 0 2rem;
+    border-left: 3px solid var(--accent);
+  }
+  .pull-quote p {
+    font-family: var(--ff-display);
+    font-size: 1.4rem !important;
+    font-style: italic;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    color: var(--ink) !important;
+    margin-bottom: 0 !important;
+  }
+
+  .article-end {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--warm);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .end-author {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .back-link {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.25rem; }
+    .article-header { padding: 3rem 1.25rem 2rem; }
+    .article-body { padding: 2.5rem 1.25rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="portfolio.html">Nicole Stack</a>
+  <a class="nav-back" href="portfolio.html">← Back to portfolio</a>
+</nav>
+
+<header class="article-header">
+  <p class="article-label">Theatre Review</p>
+  <h1 class="article-title">A Crucible of Anger, Comedy, and Restraint</h1>
+  <p class="article-subtitle">On <em>What the Constitution Means to Me</em>, dir. Yale Schwarzman Centre, 2024</p>
+  <p class="article-dek">Lily Pérez's production of Heidi Schreck's play crackles with energy and wit — but holds back precisely when it should let go.</p>
+  <div class="article-meta">
+    <span class="meta-author">Nicole Stack</span>
+    <span class="meta-divider"></span>
+    <span class="meta-tag">Theatre Review</span>
+    <span class="meta-tag">Heidi Schreck</span>
+    <span class="meta-tag">2024</span>
+  </div>
+</header>
+
+<article class="article-body">
+
+  <p>Lily Pérez embodies three different perspectives in Heidi Schreck's <em>What the Constitution Means to Me</em>: forty-one-year-old Heidi, fifteen-year-old Heidi, and her own. Pérez greets the audience as adult Heidi, asking them to temporarily take up the role of old men with cigars in the American Legion Hall in Washington, 1989, where fifteen-year-old Heidi once gave a passionate speech about the Constitution to earn money for college. With the assistance of Peter Li as the stiff Legionnaire hosting and moderating the event, Pérez shifts between an older, more experienced version of Heidi and the nervous teenager she once was.</p>
+
+  <p>Pérez's teen Heidi buzzes with nerves and excitement in equal measure, and it's a delight to watch as she barrels through timed speeches about how the Constitution is a "hot and sweaty crucible" with gusto. Pérez hits every beat and makes Schreck's script shine in this section. You can't help but love Heidi's moxie when she pauses and grins at the audience as if to say: <em>you won't believe how amazing this is</em> — before comparing amendments to spells or describing her fantasy of reforming a murderer or rapist. In this second instance, what appears as a joke about Heidi's naivety touches on a deeper truth. Because, whether it's a vampire who changes his morally-grey ways for you or a psychopath whose heart <em>you alone</em> can melt, doesn't every young teenage girl have some version of this fantasy? I laughed — not at Heidi, but at that strange urge to save some awful man and become special.</p>
+
+  <div class="pull-quote">
+    <p>"Near the middle of the play, Pérez gives the Legionnaire a piercing look — one of resentment, anger, love, and grief. This flash is a golden moment where the play pulses with energy."</p>
+  </div>
+
+  <p>Adult Heidi's perspective offers the chance for a rigorous interrogation of urges like this and the dark subtext behind any woman driven to the point of manic enthusiasm for American democracy — characters like Leslie Knope of <em>Parks and Recreation</em> spring to mind. However, Pérez often hangs on to the rapid pace of someone being timed under pressure when she shifts to speaking as older Heidi. While the white vaulted ceiling of the Dome in the Schwarzman Centre looks almost intimidatingly stately and congress-like, the space unfortunately swallows chunks of the actors' words even when they are projecting clearly. But even bearing this in mind, as Heidi reflects on her abortion or the abuse her mother endured, what should be tension gripping the audience is more of a polite silence. Schreck also litters these sections of her script with clinical phrases like "perpetuated abuse," which tend to feel simplistic and clunky next to the messy ins and outs of reality. This writing style, combined with Pérez's unwillingness to connect with the audience in quiet emotional moments, made me feel like Heidi — despite her personal growth — wasn't being as honest as she claimed.</p>
+
+  <p>The final section of the show, where Pérez plays herself debating real-life fifteen-year-old Alejandra Reyes, sparks a new energy in the space as ushers pass pocket constitutions to the audience and one randomly selected member must vote on the resolution "Abolish the Constitution." Here is where the driving question of Schreck's play takes the stage: what do you do when your rights hinge on a document that was designed to exclude you? Amidst the stress of preparing somewhat-scripted rebuttals, Pérez and Reyes are smiling at each other and fiercely arguing their case as the audience cheers them on.</p>
+
+  <p>Near the middle of the play, Pérez, as adult Heidi, gives the Legionnaire — Heidi's close friend — a piercing look: one of resentment, anger, love, and grief. This flash is a golden moment where the play pulses with energy. We get a glimpse of the raw anger and vast sadness that Heidi feels deep down. I only wish <em>What the Constitution Means to Me</em> was less afraid of the strength it finds in this messy vulnerability.</p>
+
+  <div class="article-end">
+    <span class="end-author">— Nicole Stack</span>
+    <a class="back-link" href="portfolio.html">← Back to portfolio</a>
+  </div>
+
+</article>
+
+</body>
+</html>

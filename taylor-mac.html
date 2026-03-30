@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taylor Mac is ? — Nicole Stack</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f5f1e8;
+    --warm: #e8e0cc;
+    --accent: #c93a1a;
+    --muted: #6b6558;
+    --ff-display: 'Playfair Display', Georgia, serif;
+    --ff-body: 'DM Sans', sans-serif;
+    --ff-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--ff-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .nav-logo {
+    font-family: var(--ff-mono);
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-back {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--accent); }
+
+  .article-header {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 5rem 2rem 3rem;
+    border-bottom: 1px solid var(--warm);
+  }
+  .article-label {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .article-label::after {
+    content: ''; display: block;
+    flex: 1; height: 1px; background: var(--warm);
+  }
+  .article-title {
+    font-family: var(--ff-display);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.6rem;
+  }
+  .article-subtitle {
+    font-family: var(--ff-display);
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+  }
+  .article-dek {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    font-family: var(--ff-display);
+    font-weight: 400;
+    max-width: 60ch;
+  }
+  .article-meta {
+    display: flex; align-items: center; gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .meta-author {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    color: var(--ink);
+  }
+  .meta-divider { width: 1px; height: 1rem; background: var(--warm); }
+  .meta-tag {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--warm);
+    color: var(--muted);
+  }
+
+  .article-body {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 6rem;
+  }
+
+  .article-body p {
+    font-size: 1.1rem;
+    line-height: 1.85;
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 1.75rem;
+  }
+
+  .article-body p:first-of-type::first-letter {
+    font-family: var(--ff-display);
+    font-size: 4.5rem;
+    font-weight: 900;
+    float: left;
+    line-height: 0.8;
+    margin: 0.1em 0.08em 0 0;
+    color: var(--accent);
+  }
+
+  .article-body em { font-style: italic; }
+  .article-body strong { font-weight: 500; }
+
+  .pull-quote {
+    margin: 3rem 0;
+    padding: 0 0 0 2rem;
+    border-left: 3px solid var(--accent);
+  }
+  .pull-quote p {
+    font-family: var(--ff-display);
+    font-size: 1.4rem !important;
+    font-style: italic;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    color: var(--ink) !important;
+    margin-bottom: 0 !important;
+  }
+
+  .article-end {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--warm);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .end-author {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .back-link {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.25rem; }
+    .article-header { padding: 3rem 1.25rem 2rem; }
+    .article-body { padding: 2.5rem 1.25rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="portfolio.html">Nicole Stack</a>
+  <a class="nav-back" href="portfolio.html">← Back to portfolio</a>
+</nav>
+
+<header class="article-header">
+  <p class="article-label">Cultural Criticism</p>
+  <h1 class="article-title">Taylor Mac is ?</h1>
+  <p class="article-subtitle">The Legacy of the Ridiculous in a New Generation</p>
+  <p class="article-dek">On glitter, grief, camp, and why Taylor Mac's art feels like a warm embrace to those who need it most.</p>
+  <div class="article-meta">
+    <span class="meta-author">Nicole Stack</span>
+    <span class="meta-divider"></span>
+    <span class="meta-tag">Cultural Criticism</span>
+    <span class="meta-tag">Theatre</span>
+    <span class="meta-tag">2024</span>
+  </div>
+</header>
+
+<article class="article-body">
+
+  <p>It's 2am on a Saturday night in the streets of New York City. The year is 2016. But inside St. Ann's Warehouse in Brooklyn, it is the 1920s, the '80s, the 1870s, the 2010s, and sometime else altogether. An eighty-year-old man and an eighteen-year-old girl dance together onstage. He leads her in a playful side-to-side jig before spinning her around. They both laugh as he flings his jacket off the stage. A band fills the room with the offbeat rhythm of jazz piano, smooth saxophone, and drums punctuating each energetic flourish of the improvised dance. The audience does not sit in awestruck silence. Instead they cheer, clap, and dance in their own groups. Standing just behind the old man and young girl, shrouded in an angelic halo of cardboard spikes and covered in glitter, is Taylor Mac.</p>
+
+  <p>Mac's chosen pronoun is "judy" (though Mac also goes by he, she, or they) because, among other reasons, "you can't roll your eyes and say 'judy' without being camp." Judy is part of a queer tradition that forges resistance from the ridicule it provokes. You don't want to use Mac's pronouns? It's "your choice" but "sad for you." You want to make fun of Mac? You're the butt of the joke. You think Mac is too extravagant, too flamboyant, too bizarre? Okay loser — we'll go have fun without you. This witty resistance is one element of Mac's irresistible allure. The visceral emotion and strength of Mac's camp vocals can be filled with rapturous joy or solemn grief as judy belts the fiftieth song of the evening from the stage. This is the voice that invites an eighty-year-old and an eighteen-year-old onstage and sings as they dance together. This is the voice that injects "Shake That Thing" with infectious, crackling energy before transitioning into a working-class lament from the Great Depression. This is the voice Taylor Mac uses to pay tribute to the dead and the living.</p>
+
+  <p>With one hour dedicated to each decade, <em>A 24-Decade History of Popular Music</em> is a "radical fairy realness ritual sacrifice" co-directed by Niegel Smith that begins with Mac flouncing across the stage, luxuriously emphasizing the "dandy" in 'Yankee Doodle' with fluttering eyelashes. Fourteen hours in, Mac wears a dress modeled in the '20s flapper style, bedazzled with stripes of shimmering jewels, and elbow-length gloves with tassels that sparkle like golden rain. This is one of twenty-four costumes designed by Machine Dazzle, to whom Mac lends full creative freedom in every project. Mac says, "I'd never tell Machine what to do. He's an artist. I'm not going to tell an artist to change their art. Whatever he gives me, I wear." But Mac's creative collaboration reaches beyond a selected team of professionals, reaching out to trust the audience with maintaining the energy of the twenty-four hour show through dance and song as the musicians disappear one by one.</p>
+
+  <div class="pull-quote">
+    <p>"For many forced into a place of discomfort by simply existing, Mac's art can feel like a warm embrace."</p>
+  </div>
+
+  <p>As well as "a radical fairy realness ritual," Mac describes <em>A 24-Decade History of Popular Music</em> as a "metaphorical representation of how communities build themselves because they are being torn apart." As time marches on and musicians continue to leave, Mac makes this connection explicit. Donned in a headpiece of clouds and styrofoam skulls dripping with glitter that double as both rain and tears, Mac greets the late eighties with a heavy sense of grief. For many — including Mac — the tragedies of the AIDS epidemic are still devastatingly fresh, and many of Mac's primary artistic inspirations — downtown theatre renegades like Charles Ludlam and other major players in the Theatre of the Ridiculous — died as young artists during the crisis.</p>
+
+  <p>Cut from the same artistic cloth as campy queer classics like <em>Rocky Horror Picture Show</em> and later punk rock romps like <em>Hedwig and the Angry Inch</em>, Mac commands audiences with a fiery gaze and powerful elegance that demands, if not your respect, at the very least your attention. Mac's work is rooted in classical theatrical traditions like commedia dell'arte — an influence that shines through every head tilt and eyebrow quirk that Mac imbues with the sharp intentionality of an emotive mask — as well as the tongue-in-cheek pastiche of the Theatre of the Ridiculous, whose origins lie in 1960s New York City.</p>
+
+  <p>Mac's work is rife with the influence of the ridiculous. Body parts litter the stage in <em>Gary: A Sequel to Titus Andronicus</em> — a play written by Mac and starring Nathan Lane — as we follow a clown cleaning up the mess of blood and dead bodies in the aftermath of Shakespeare's revenge tragedy. <em>The Last Two People On Earth: An Apocalyptic Vaudeville</em> is a two-person play in which the only survivors of a flood put on a show for seagulls. Whether responding to the label "David Bowie meets Tiny Tim" with a cabaret show titled <em>Comparison is Violence</em>, in which Mac performs exclusively their songs, or writing a queer musical about Socrates, judy's irreverent wit and cheeky pushback resist categorization at every turn.</p>
+
+  <p>Born and raised in Stockton, California, Mac's first experience with queer community was at an AIDS walk in San Francisco. Mac describes these early experiences as formative for their artistic voice — "The first time I ever saw one out homosexual it was thousands of them," says Mac, "they were screaming and laughing and dancing and joyous while at the same time horrified and full of sorrow." Matthew Flower, one of Mac's artistic collaborators on <em>A 24-Decade History of Popular Music</em>, describes Mac's work as "a radical format for creating community" — a fitting descriptor for Mac's own early experiences of queerness. For Mac, performance is a ritual that unites us through suffering and allows us to negotiate a path through it.</p>
+
+  <p>Initially drawn to acting and playwriting, Mac's frustration with the casting system led judy to seek refuge in Provincetown, Massachusetts, where Mac crafted a persona using a mishmash of thrifted materials and campy, clownish makeup, laying the groundwork for their signature aesthetic. As well as drawing inspiration from queer pioneers of downtown New York such as Jack Smith and Charles Ludlam, Mac was also hugely inspired by the radical punk lesbian communities of the late eighties and early nineties, saying "I learned my politics from radical lesbians, and I learned how to have confidence from radical lesbians." Indeed, Mac's spunky flair and tenacity evoke just as many memories of the edgy queer women I've met at raves — with their spiked shoes and wrist piercings — as images of the quick onstage banter one might find at a drag club in the Lower East Side.</p>
+
+  <p>Taylor Mac most recently starred in Sarah Ruhl's <em>Orlando</em> at the Signature Theater in New York City. When Mac walks onstage and wistfully proclaims "I am, as yet, only sixteen," the audience laughs and fifty-year-old Mac grins mischievously. We are in on the joke as Mac subtly acknowledges and leans into the absurdity of this claim. Yet when Orlando experiences first love and betrayal, Mac embodies these sensations with such honest passion and gusto that the audience is left in tense silence when Sasha abandons him at the end of the first act. Taylor Mac's Orlando is vulnerable and loving, with an openness that propels judy through centuries as Orlando shifts genders and accumulates past-selves. At the end of the play, after Orlando has fallen in love with a sailor and emerged into the twentieth century, Mac looks towards the audience and proclaims that "nothing is any longer one thing." A spotlight beam highlights Mac's face, eyes wide with fear and knowledge, and I believe that the person standing in front of me holds the weight of many lives.</p>
+
+  <div class="pull-quote">
+    <p>"This must be how straight people feel when they watch The Notebook."</p>
+  </div>
+
+  <p>During the interval, my friend looked at me, eyes sparkling with delight, and said exactly that. What he meant was that he felt seen, held, and understood. For many critics, Mac is an artist that pushes boundaries and challenges audiences with in-your-face, uncomfortable experiences. The <em>New York Times</em> calls Mac a "high priest of nonconformity," and CBS News uses the words "risky" and "unique" with a somewhat judgemental tone. But for those forced into a place of discomfort by simply existing, Mac's art can feel like a warm embrace. The distance of the ridiculous offers a rare intimacy and sensitivity to those willing to participate. And Mac wants you to participate. You're all in on the same joke, laughing at the absurd quirks of humanity and negotiating its complexities together.</p>
+
+  <p>At the end of the play, as Orlando reckons with her memories, Mac looks to the queen for advice and says "I would like, Your Highness, at the present moment, to feel as though I am only one thing," to which she responds in her heightened lilt, "Poppycock! Don't be a bore, Orlando. You never were a bore in silk stockings." Like Orlando, Mac forges an identity by shedding skins fluidly and fully experiencing the multiplicities of the present. American theatre can take itself a bit too seriously sometimes. Plays like <em>Death of a Salesman</em> and <em>Our Town</em> are compelling, but too much focus on gruelling realism becomes stale. Mac's glimmering, ethereal absurdity and bulletproof wit leave no room for these desires. You can call Taylor Mac many things — outrageous, ridiculous, provocative, unique, non-conformist, impulsive, tacky — but a bore is not one of them.</p>
+
+  <div class="article-end">
+    <span class="end-author">— Nicole Stack</span>
+    <a class="back-link" href="portfolio.html">← Back to portfolio</a>
+  </div>
+
+</article>
+
+</body>
+</html>

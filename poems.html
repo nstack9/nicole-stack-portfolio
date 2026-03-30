@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poems — Nicole Stack</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f5f1e8;
+    --warm: #e8e0cc;
+    --accent: #c93a1a;
+    --muted: #6b6558;
+    --ff-display: 'Playfair Display', Georgia, serif;
+    --ff-body: 'DM Sans', sans-serif;
+    --ff-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--ff-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .nav-logo {
+    font-family: var(--ff-mono);
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-back {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--accent); }
+
+  .page-header {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 5rem 2rem 3rem;
+    border-bottom: 1px solid var(--warm);
+  }
+  .article-label {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .article-label::after {
+    content: ''; display: block;
+    flex: 1; height: 1px; background: var(--warm);
+  }
+  .page-title {
+    font-family: var(--ff-display);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .article-meta {
+    display: flex; align-items: center; gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .meta-author {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    color: var(--ink);
+  }
+  .meta-divider { width: 1px; height: 1rem; background: var(--warm); }
+  .meta-tag {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--warm);
+    color: var(--muted);
+  }
+
+  /* POEMS */
+  .poems-body {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+  }
+
+  .poem {
+    margin-bottom: 5rem;
+  }
+  .poem:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .poem-title {
+    font-family: var(--ff-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--warm);
+  }
+
+  .poem-text {
+    font-family: var(--ff-body);
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 2;
+    color: var(--ink);
+    white-space: pre-wrap;
+  }
+
+  .poem-divider {
+    border: none;
+    border-top: 1px solid var(--warm);
+    margin: 5rem 0;
+  }
+
+  .article-end {
+    margin-top: 5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--warm);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .end-note {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.08em;
+    color: var(--muted); font-style: italic;
+  }
+  .back-link {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.25rem; }
+    .page-header { padding: 3rem 1.25rem 2rem; }
+    .poems-body { padding: 2.5rem 1.25rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="portfolio.html">Nicole Stack</a>
+  <a class="nav-back" href="portfolio.html">← Back to portfolio</a>
+</nav>
+
+<header class="page-header">
+  <p class="article-label">Poetry</p>
+  <h1 class="page-title">Three Poems</h1>
+  <div class="article-meta">
+    <span class="meta-author">Nicole Stack</span>
+    <span class="meta-divider"></span>
+    <span class="meta-tag">Poetry</span>
+  </div>
+</header>
+
+<div class="poems-body">
+
+  <div class="poem">
+    <h2 class="poem-title">A Glacier Receding</h2>
+    <p class="poem-text">Glacier hangs from the shattered teeth of the mountain,
+an alien tongue.
+
+Smell of ozone and fresh-cut ice —
+The wind, an ancient song rolling through this valley. This throat.
+Unfolding.
+
+This week, I am trying to eat all the water in the world.
+
+I am crumpled in this crack of earth,
+insides slowly squeezed out. I slip away. It takes a thousand years.
+
+A boy whoops on the shore, tripping and skipping rock underfoot —
+His shout swallows the stone he throws,
+And his eyes scour
+blue cracks, some scarred with dirt.
+
+Blue because, unlike the redshifted stars,
+I am rushing towards myself. Contracting.
+Scarred because
+the earth is imperfect and,
+like most mothers, holds me too tight.
+
+If the boy moves closer, he will hear groans —
+jaw creaking as I heave fresh breath.
+
+Here I lay,
+Saliva dripping.
+A dying god.</p>
+  </div>
+
+  <hr class="poem-divider">
+
+  <div class="poem">
+    <h2 class="poem-title">Restless Grief</h2>
+    <p class="poem-text">There was naebody movin' like us in flight,
+cuttin' through alleys, up scaffolds, doon hills
+wi' bottles of Bucky, steamin as shite
+fae sweat, smoke, screamin', an the rush of pills.
+
+Nae cunt could catch ma pounding heels
+or Mack's chapped hands chuckin' butane on bonfires.
+Our mad shouts tear up the sky of Galashiels,
+knockin' off cobbles an flimsy barbed wire.
+
+Now Mack's in the ground oot Livingston way,
+and I've lost the tones of the language we spake,
+words given shape by chewed cheeks an rage.
+Whenever I mind it ma soul starts tae ache.
+
+But Mack's no let me forget how we used tae be —
+he never stops movin' in my memory.</p>
+  </div>
+
+  <hr class="poem-divider">
+
+  <div class="poem">
+    <h2 class="poem-title">A Vagabond's Excuse</h2>
+    <p class="poem-text">Sometimes, I need to walk in a straight line until something terrible happens.
+
+I need a reminder to be afraid for my life.
+
+Once, I ran away from home and packed only a watermelon.
+I was five years old
+and I did not like watermelon, but I could read
+so I thought I was invincible.
+
+When they found me crying in the street, heartsick and grub-frosted,
+I knew I was on Hotchkiss Place
+and that sleeping on the stone had changed me.
+
+Like a good book or a lover,
+it taught me true fear.
+
+Now, treading the darkness, nothing
+new befalls me.
+No one jams a gun to my head or
+grabs my softer parts or asks me for a cigarette.
+
+I remain horribly unchanged
+by these empty streets.</p>
+  </div>
+
+  <div class="article-end">
+    <span class="end-note">— Nicole Stack</span>
+    <a class="back-link" href="portfolio.html">← Back to portfolio</a>
+  </div>
+
+</div>
+
+</body>
+</html>

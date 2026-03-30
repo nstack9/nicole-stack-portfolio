@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nicole Stack — Creative Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f5f1e8;
+    --warm: #e8e0cc;
+    --accent: #c93a1a;
+    --accent2: #1a3a6b;
+    --gold: #b8860b;
+    --muted: #6b6558;
+    --ff-display: 'Playfair Display', Georgia, serif;
+    --ff-body: 'DM Sans', sans-serif;
+    --ff-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--ff-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: var(--cream);
+    border-bottom: 1.5px solid var(--ink);
+    mix-blend-mode: normal;
+  }
+  .nav-logo {
+    font-family: var(--ff-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1.5px solid var(--ink);
+    padding-top: 5rem;
+  }
+  .hero-left {
+    padding: 5rem 3rem 5rem 3rem;
+    display: flex; flex-direction: column; justify-content: center;
+    border-right: 1.5px solid var(--ink);
+  }
+  .hero-eyebrow {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: var(--ff-display);
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-tagline {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 38ch;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+  .hero-cta-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border: 1.5px solid var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-primary { background: var(--ink); color: var(--cream); }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--cream); }
+
+  .hero-right {
+    padding: 5rem 3rem;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden;
+  }
+  .hero-big-text {
+    font-family: var(--ff-display);
+    font-size: clamp(6rem, 14vw, 16rem);
+    font-weight: 900;
+    font-style: italic;
+    color: var(--warm);
+    line-height: 0.85;
+    position: absolute;
+    bottom: -1rem; right: -1rem;
+    user-select: none;
+    pointer-events: none;
+  }
+  .hero-tags {
+    position: relative; z-index: 1;
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin-bottom: 3rem;
+  }
+  .tag {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
+  .tag.filled { background: var(--ink); color: var(--cream); }
+  .hero-scroll {
+    position: relative; z-index: 1;
+    font-family: var(--ff-mono); font-size: 0.7rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-scroll::before {
+    content: ''; display: block;
+    width: 3rem; height: 1px; background: var(--muted);
+  }
+
+  /* SECTIONS */
+  section { border-bottom: 1.5px solid var(--ink); }
+  .section-inner { max-width: 1200px; margin: 0 auto; padding: 5rem 3rem; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 2rem;
+    margin-bottom: 3.5rem;
+    border-bottom: 1px solid var(--warm); padding-bottom: 1.5rem;
+  }
+  .section-num {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+  }
+  .section-title {
+    font-family: var(--ff-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { font-size: 1.1rem; line-height: 1.8; color: var(--ink); margin-bottom: 1.2rem; font-weight: 300; }
+  .about-text p strong { font-weight: 500; }
+  .about-aside {
+    border-left: 3px solid var(--accent);
+    padding-left: 1.5rem;
+  }
+  .aside-label {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 1rem;
+  }
+  .aside-item {
+    font-size: 0.9rem; line-height: 1.7;
+    border-bottom: 1px solid var(--warm);
+    padding: 0.6rem 0;
+    color: var(--ink);
+  }
+  .aside-item:last-child { border-bottom: none; }
+
+  /* WORK / PORTFOLIO GRID */
+  .work-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5px; }
+
+  .work-card {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 2.5rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 280px;
+    cursor: default;
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .work-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--accent);
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    z-index: 0;
+  }
+  .work-card:hover::before { transform: translateY(0); }
+  .work-card > * { position: relative; z-index: 1; }
+
+  .work-card.light {
+    background: var(--warm);
+    color: var(--ink);
+  }
+  .work-card.light::before { background: var(--accent2); }
+  .work-card.light:hover { color: var(--cream); }
+
+  .card-span-7 { grid-column: span 7; }
+  .card-span-5 { grid-column: span 5; }
+  .card-span-4 { grid-column: span 4; }
+  .card-span-8 { grid-column: span 8; }
+  .card-span-12 { grid-column: span 12; }
+
+  .card-category {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    opacity: 0.6; margin-bottom: 1rem;
+  }
+  .card-title {
+    font-family: var(--ff-display);
+    font-size: 1.6rem; font-weight: 700;
+    line-height: 1.2; margin-bottom: 0.75rem;
+  }
+  .card-desc { font-size: 0.9rem; line-height: 1.6; opacity: 0.8; font-weight: 300; }
+  .card-meta {
+    margin-top: 2rem;
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.1em;
+    opacity: 0.5; display: flex; gap: 1rem;
+  }
+  .card-big-num {
+    font-family: var(--ff-display);
+    font-size: 5rem; font-weight: 900; font-style: italic;
+    opacity: 0.08; position: absolute; bottom: 1rem; right: 1.5rem;
+    line-height: 1; user-select: none;
+  }
+
+  /* WRITING */
+  .writing-list { display: flex; flex-direction: column; }
+  .writing-item {
+    display: grid;
+    grid-template-columns: 5rem 1fr auto;
+    align-items: start;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--warm);
+    text-decoration: none; color: inherit;
+    transition: padding-left 0.2s;
+  }
+  .writing-item:hover { padding-left: 1rem; }
+  .writing-num {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem; letter-spacing: 0.1em;
+    color: var(--accent); padding-top: 0.2rem;
+  }
+  .writing-title { font-family: var(--ff-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .writing-desc { font-size: 0.9rem; color: var(--muted); font-weight: 300; }
+  .writing-tag {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.35rem 0.8rem; border: 1px solid var(--warm);
+    color: var(--muted); white-space: nowrap; height: fit-content;
+    margin-top: 0.2rem;
+  }
+
+  /* VISUAL WORK */
+  .visual-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .visual-item {
+    border: 1.5px solid var(--warm);
+    overflow: hidden;
+    cursor: default;
+    transition: border-color 0.2s;
+  }
+  .visual-item:hover { border-color: var(--ink); }
+  .visual-placeholder {
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--ff-display);
+    font-size: 4rem; font-weight: 900; font-style: italic;
+    color: var(--warm); background: var(--ink);
+    position: relative; overflow: hidden;
+  }
+  .visual-placeholder::after {
+    content: 'Upload image';
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--ff-mono); font-size: 0.7rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    background: var(--accent); color: var(--cream);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .visual-item:hover .visual-placeholder::after { opacity: 1; }
+  .visual-caption {
+    padding: 1rem 1.2rem;
+    border-top: 1px solid var(--warm);
+  }
+  .visual-caption-title { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.2rem; }
+  .visual-caption-sub { font-family: var(--ff-mono); font-size: 0.65rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+
+  /* PLACEHOLDER IMAGERY */
+  .ph-1 { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); }
+  .ph-2 { background: linear-gradient(135deg, #2d1b00 0%, #5c3100 50%, #8b4513 100%); }
+  .ph-3 { background: linear-gradient(135deg, #0d1b0d 0%, #1a3a1a 50%, #2d5a1a 100%); }
+  .ph-4 { background: linear-gradient(135deg, #1a0a1a 0%, #3a1540 50%, #6b2d6b 100%); }
+  .ph-5 { background: linear-gradient(135deg, #1a0000 0%, #3a0a0a 50%, #6b1a1a 100%); }
+  .ph-6 { background: linear-gradient(135deg, #0a1a1a 0%, #0f3a3a 50%, #0f5050 100%); }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .contact-left {}
+  .contact-headline {
+    font-family: var(--ff-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .contact-headline em { font-style: italic; color: var(--accent); }
+  .contact-sub { font-size: 1rem; color: var(--muted); font-weight: 300; line-height: 1.7; max-width: 38ch; }
+  .contact-links { display: flex; flex-direction: column; gap: 0; }
+  .contact-link {
+    display: flex; align-items: center; gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--warm);
+    text-decoration: none; color: var(--ink);
+    transition: padding-left 0.2s;
+  }
+  .contact-link:hover { padding-left: 0.5rem; color: var(--accent); }
+  .contact-link-label {
+    font-family: var(--ff-mono); font-size: 0.65rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); width: 5rem; flex-shrink: 0;
+  }
+  .contact-link-val { font-size: 1rem; font-weight: 400; }
+  .contact-link-arrow { margin-left: auto; opacity: 0.3; transition: opacity 0.2s; }
+  .contact-link:hover .contact-link-arrow { opacity: 1; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-family: var(--ff-mono); font-size: 0.7rem; letter-spacing: 0.1em; color: var(--muted); }
+  .footer-made { font-family: var(--ff-mono); font-size: 0.7rem; letter-spacing: 0.08em; color: var(--warm); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(1.5rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+  .hero-name { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-tagline { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-cta-row { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-tags { animation: fadeUp 0.6s 0.15s ease both; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { border-right: none; border-bottom: 1.5px solid var(--ink); }
+    .hero-right { min-height: 40vh; }
+    .about-grid { grid-template-columns: 1fr; }
+    .card-span-7, .card-span-5, .card-span-4, .card-span-8 { grid-column: span 12; }
+    .visual-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .section-inner { padding: 3rem 1.5rem; }
+    .hero-left { padding: 3rem 1.5rem; }
+    .hero-right { padding: 3rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Nicole Stack</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#visual">Visual</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Portfolio — 2026</p>
+    <h1 class="hero-name">
+      Nicole<br><em>Stack</em>
+    </h1>
+    <p class="hero-tagline">
+      Writer, visual thinker, and storyteller drawn to the spaces where film, music, theatre, and journalism collide.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#work" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-big-text">Art</div>
+    <div class="hero-tags">
+      <span class="tag filled">TV / Film</span>
+      <span class="tag">Theatre</span>
+      <span class="tag filled">Music</span>
+      <span class="tag">Journalism</span>
+      <span class="tag filled">Comics</span>
+      <span class="tag">Collage</span>
+      <span class="tag filled">Poetry</span>
+    </div>
+    <p class="hero-scroll">Scroll to explore</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm <strong>Nicole Stack</strong>, a fourth-year English major at Yale University, in the Creative Writing concentration. Born and raised in Edinburgh, Scotland, I'm passionate about storytelling in all its forms — whether that's on a screen, a stage, in print, or on a page drawn by hand.
+        </p>
+        <p>
+          My work spans criticism and creative writing, visual collage, and sequential art. I also work as an actor with the Yale Dramatic Association, which informs how I think about character, text, and performance from the inside out.
+        </p>
+        <p>
+          I'm currently seeking internships in TV/film development, theatre production, music journalism, and editorial roles. I bring curiosity, a strong editorial eye, and a habit of noticing things other people miss.
+        </p>
+      </div>
+      <div class="about-aside">
+        <p class="aside-label">At a glance</p>
+        <div class="aside-item">🎓 Yale University</div>
+        <div class="aside-item">📚 English, Creative Writing concentration</div>
+        <div class="aside-item">🎭 Actor, Yale Dramatic Association</div>
+        <div class="aside-item">✍️ The Yale Record</div>
+        <div class="aside-item">🎬 Interests: Film, Theatre, Music, Comics, Journalism</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK HIGHLIGHTS -->
+<section id="work">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Selected Work</h2>
+    </div>
+    <div class="work-grid">
+
+      <div class="work-card card-span-7" onclick="window.location='dotd-review.html'" style="cursor:pointer;">
+        <div>
+          <p class="card-category">Film Criticism</p>
+          <h3 class="card-title">The Cinema of Sensation: On <em>Daughters of the Dust</em></h3>
+          <p class="card-desc">A close reading of Julie Dash's 1991 masterwork, arguing that sensation — touch, sound, texture — is the film's primary language and political force.</p>
+        </div>
+        <div class="card-meta">
+          <span>Film Criticism</span>
+          <span>2024</span>
+        </div>
+        <span class="card-big-num">01</span>
+      </div>
+
+      <div class="work-card light card-span-5" onclick="window.location='constitution-review.html'" style="cursor:pointer;">
+        <div>
+          <p class="card-category">Theatre Review</p>
+          <h3 class="card-title">A Crucible of Anger, Comedy, and Restraint</h3>
+          <p class="card-desc">A review of a Yale student production of Heidi Schreck's <em>What the Constitution Means to Me</em> — on the play's wit, its politics, and where it holds back.</p>
+        </div>
+        <div class="card-meta">
+          <span>Theatre Review</span>
+          <span>2024</span>
+        </div>
+        <span class="card-big-num">02</span>
+      </div>
+
+      <div class="work-card light card-span-4" onclick="window.location='taylor-mac.html'" style="cursor:pointer;">
+        <div>
+          <p class="card-category">Cultural Criticism</p>
+          <h3 class="card-title">Taylor Mac is ?</h3>
+          <p class="card-desc">On glitter, grief, and the Theatre of the Ridiculous — a profile of Taylor Mac tracing the lineage of queer performance from downtown New York to the Signature Theater.</p>
+        </div>
+        <div class="card-meta">
+          <span>Artist Profile</span>
+          <span>2024</span>
+        </div>
+        <span class="card-big-num">03</span>
+      </div>
+
+      <div class="work-card card-span-8" onclick="window.location='do-not-disturb.html'" style="cursor:pointer;">
+        <div>
+          <p class="card-category">TV Writing — Pilot</p>
+          <h3 class="card-title">Do Not Disturb</h3>
+          <p class="card-desc">Teaser for an original pilot — a hotel housekeeper in Edinburgh who knows which guests have something to hide, and when financial trouble hits, starts blackmailing them. Fleabag meets Succession, from below stairs.</p>
+        </div>
+        <div class="card-meta">
+          <span>Original Pilot</span>
+          <span>2026</span>
+        </div>
+        <span class="card-big-num">04</span>
+      </div>
+
+      <div class="work-card card-span-12" style="min-height: 200px;" onclick="window.location='caledonia-excerpt.html'" style="cursor:pointer;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem;">
+          <div>
+            <p class="card-category">Playscript — Excerpt</p>
+            <h3 class="card-title" style="font-size: 2rem;"><em>Caledonia</em></h3>
+          </div>
+          <p class="card-desc" style="max-width: 40ch;">An excerpt from <em>Caledonia</em>, a play about an all-girls swim team in Scotland — funny, tender, and quietly devastating.</p>
+        </div>
+        <span class="card-big-num" style="font-size: 8rem;">05</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WRITING -->
+<section id="writing">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Writing</h2>
+    </div>
+    <div class="writing-list">
+
+      <a class="writing-item" href="dotd-review.html">
+        <span class="writing-num">W–01</span>
+        <div>
+          <h3 class="writing-title">The Cinema of Sensation: On <em>Daughters of the Dust</em></h3>
+          <p class="writing-desc">A close reading of Julie Dash's 1991 masterwork, arguing that sensation — touch, sound, texture — is the film's primary language and political force.</p>
+        </div>
+        <span class="writing-tag">Film Criticism</span>
+      </a>
+
+      <a class="writing-item" href="constitution-review.html">
+        <span class="writing-num">W–02</span>
+        <div>
+          <h3 class="writing-title">A Crucible of Anger, Comedy, and Restraint</h3>
+          <p class="writing-desc">A review of a Yale student production of Heidi Schreck's <em>What the Constitution Means to Me</em> — on the play's wit, its politics, and where it holds back.</p>
+        </div>
+        <span class="writing-tag">Theatre Review</span>
+      </a>
+
+      <a class="writing-item" href="taylor-mac.html">
+        <span class="writing-num">W–03</span>
+        <div>
+          <h3 class="writing-title">Taylor Mac is ? — The Legacy of the Ridiculous in a New Generation</h3>
+          <p class="writing-desc">A profile tracing Mac's lineage from the Theatre of the Ridiculous to Sarah Ruhl's <em>Orlando</em> — on camp, grief, and why Mac's art feels like a warm embrace.</p>
+        </div>
+        <span class="writing-tag">Cultural Criticism</span>
+      </a>
+
+      <a class="writing-item" href="caledonia-excerpt.html">
+        <span class="writing-num">W–04</span>
+        <div>
+          <h3 class="writing-title"><em>Caledonia</em> — Scene Six (excerpt)</h3>
+          <p class="writing-desc">An excerpt from <em>Caledonia</em>, a play about an all-girls swim team in Scotland. Two teammates, a changing room floor, and a conversation that goes somewhere neither expected.</p>
+        </div>
+        <span class="writing-tag">Playscript</span>
+      </a>
+
+      <a class="writing-item" href="do-not-disturb.html">
+        <span class="writing-num">W–05</span>
+        <div>
+          <h3 class="writing-title">Do Not Disturb — Pilot Teaser</h3>
+          <p class="writing-desc">Teaser for an original pilot about a hotel housekeeper in Edinburgh who runs into financial trouble and starts blackmailing the guests whose secrets she's been quietly collecting. Fleabag meets Succession, from below stairs.</p>
+        </div>
+        <span class="writing-tag">TV Writing</span>
+      </a>
+
+      <a class="writing-item" href="poems.html">
+        <span class="writing-num">W–06</span>
+        <div>
+          <h3 class="writing-title">Three Poems</h3>
+          <p class="writing-desc">A Glacier Receding, Restless Grief, and A Vagabond's Excuse — poems ranging from elegy in Scots dialect to the strange logic of childhood fear.</p>
+        </div>
+        <span class="writing-tag">Poetry</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- VISUAL WORK -->
+<section id="visual">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Visual Work</h2>
+    </div>
+
+    <!-- PROJECT 01 -->
+    <div style="margin-bottom: 5rem;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-bottom: 2.5rem;">
+        <div>
+          <p style="font-family: var(--ff-mono); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;">Project 01</p>
+          <h3 style="font-family: var(--ff-display); font-size: 1.8rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1rem;">Tabloid Collages</h3>
+          <p style="font-family: var(--ff-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem;">Collage · 2024</p>
+        </div>
+        <div>
+          <p style="font-size: 0.95rem; line-height: 1.8; font-weight: 300; color: var(--ink);">These collages began as an insomniac project. There is a 24-hour Walgreens near me that I frequent at odd hours of the night, and the fact that they still sell tabloids and gossip magazines — whole racks of them, glowing under fluorescent lights — has always fascinated me. I often found myself lingering at the checkout and staring at them, struck by something visceral and entrancing in the way they looked: the loud fonts, the plastic faces, the absurd tone of heightened drama. One night I bought a stack and started cutting.</p>
+          <p style="font-size: 0.95rem; line-height: 1.8; font-weight: 300; color: var(--ink); margin-top: 1rem;">The drawings layered into the collages are inspired by vampire films (another insomniac habit). Together, they try to hold two things in tension: the invasive, almost predatory quality of tabloid culture, and a strange nostalgia for print media in an age when it is quietly disappearing.</p>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+        <div class="visual-item">
+          <img src="IMG_0734_3.jpg" style="width:100%; aspect-ratio:3/2; object-fit:contain; display:block; background:#f5f1e8;">
+          <div class="visual-caption">
+            <p class="visual-caption-title">Tabloid Collage I</p>
+            <p class="visual-caption-sub">Collage · 2024</p>
+          </div>
+        </div>
+        <div class="visual-item">
+          <img src="IMG_0735_3.jpg" style="width:100%; aspect-ratio:3/2; object-fit:contain; display:block; background:#f5f1e8;">
+          <div class="visual-caption">
+            <p class="visual-caption-title">Tabloid Collage II</p>
+            <p class="visual-caption-sub">Collage · 2024</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 02 -->
+    <div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-bottom: 2.5rem;">
+        <div>
+          <p style="font-family: var(--ff-mono); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;">Project 02</p>
+          <h3 style="font-family: var(--ff-display); font-size: 1.8rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1rem;">Psychopomp and Circumstance</h3>
+          <p style="font-family: var(--ff-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem;">Handmade Minicomic · 2025</p>
+        </div>
+        <div>
+          <p style="font-size: 0.95rem; line-height: 1.8; font-weight: 300; color: var(--ink);">This minicomic was my final project for The Craft of Graphic Narrative, a class taught by Alison Bechdel. Her emphasis on making the comic entirely by hand (drawing, lettering, cutting, folding) was rooted in the way she has always worked. I found the process unexpectedly valuable. Handmaking lends a character to drawings that digital tools tend to smooth away, even when the lines are imperfect and the process is slower.</p>
+          <p style="font-size: 0.95rem; line-height: 1.8; font-weight: 300; color: var(--ink); margin-top: 1rem;">The comic follows Plugg, a janitor in purgatory, trying to get through his 9-to-5 while navigating everyday struggles like regret spillages and new trainees. The tone is inspired by Smiling Friends and the dry, whimsical absurdism of Terry Pratchett — whose novels I grew up reading. I was drawn to the idea of purgatory as a bureaucratic workplace, and to a story that resists the pull of the heroic or the chosen, focusing instead on an ordinary person doing an unglamorous job in a strange place. The comic was also shaped by my own experience working in housekeeping, which sparked a recurring interest for me in what it means to be invisible by design.</p>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+        <div class="visual-item">
+          <img src="IMG_0736_3.jpg" style="width:100%; aspect-ratio:4/3; object-fit:cover; object-position: center 20%; display:block;">
+          <div class="visual-caption">
+            <p class="visual-caption-title">Cover</p>
+            <p class="visual-caption-sub">Psychopomp and Circumstance · 2025</p>
+          </div>
+        </div>
+        <div class="visual-item">
+          <img src="IMG_0739_2.jpg" style="width:100%; aspect-ratio:4/5; object-fit:contain; display:block; background:#f5f1e8;">
+          <div class="visual-caption">
+            <p class="visual-caption-title">Interior Page</p>
+            <p class="visual-caption-sub">Psychopomp and Circumstance · 2025</p>
+          </div>
+        </div>
+        <div class="visual-item">
+          <img src="IMG_0741_3.jpg" style="width:100%; aspect-ratio:4/5; object-fit:contain; display:block; background:#f5f1e8;">
+          <div class="visual-caption">
+            <p class="visual-caption-title">Interior Page</p>
+            <p class="visual-caption-sub">Psychopomp and Circumstance · 2025</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Say Hello</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <h2 class="contact-headline">Let's make something <em>together.</em></h2>
+        <p class="contact-sub">I'm actively seeking internships in TV/film, theatre, music, and journalism. I'm also open to freelance writing, editorial feedback, and creative collaborations.</p>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link" href="/cdn-cgi/l/email-protection#6b05020804070e45181f0a08002b120a070e450e0f1e">
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-val"><span class="__cf_email__" data-cfemail="f39d9a909c9f96dd8087929098b38a929f96dd969786">[email&#160;protected]</span></span>
+          <span class="contact-link-arrow">→</span>
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/nicole-stack-06228537b">
+          <span class="contact-link-label">LinkedIn</span>
+          <span class="contact-link-val">linkedin.com/in/nicole-stack</span>
+          <span class="contact-link-arrow">→</span>
+        </a>
+        <a class="contact-link" href="Nicole_Stack_Resume.docx">
+          <span class="contact-link-label">Résumé</span>
+          <span class="contact-link-val">Download</span>
+          <span class="contact-link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="fo
